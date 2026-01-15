@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ECharts Line, Bar & Pie</title>
+
+    <!-- ECharts CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@6/dist/echarts.min.js"></script>
+
+    <style>
+        .chart {
+            width: 600px;
+            height: 400px;
+            margin: 30px auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Line Chart -->
+    <div id="lineChart" class="chart"></div>
+
+    <!-- Bar Chart -->
+    <div id="barChart" class="chart"></div>
+
+    <!-- Pie Chart -->
+    <div id="pieChart" class="chart"></div>
+
+    <script>
+        /* ---------------- LINE CHART ---------------- */
+        var lineChart = echarts.init(document.getElementById('lineChart'));
+
+        var lineOption = {
+            title: { text: 'Sales Trend (Line Chart)' },
+            tooltip: { trigger: 'axis' },
+            xAxis: {
+                type: 'category',
+                data: ['Jan', 'Feb', 'Mar', 'Apr', 'May']
+            },
+            yAxis: {
+                type: 'value'
+            },
+            series: [{
+                name: 'Sales',
+                type: 'line',
+                data: [120, 200, 150, 280, 220]
+            }]
+        };
+
+        lineChart.setOption(lineOption);
+
+
+        /* ---------------- BAR CHART ---------------- */
+        var barChart = echarts.init(document.getElementById('barChart'));
+
+        var barOption = {
+            title: { text: 'Monthly Revenue (Bar Chart)' },
+            tooltip: { trigger: 'axis' },
+            xAxis: {
+                type: 'category',
+                data: ['Jan', 'Feb', 'Mar', 'Apr', 'May']
+            },
+            yAxis: {
+                type: 'value'
+            },
+            series: [{
+                name: 'Revenue',
+                type: 'bar',
+                data: [500, 700, 600, 900, 800]
+            }]
+        };
+
+        barChart.setOption(barOption);
+
+
+        /* ---------------- PIE CHART ---------------- */
+        var pieChart = echarts.init(document.getElementById('pieChart'));
+
+        var pieOption = {
+            title: {
+                text: 'Market Share (Pie Chart)',
+                left: 'center'
+            },
+            tooltip: {
+                trigger: 'item'
+            },
+            legend: {
+                bottom: '0%'
+            },
+            series: [{
+                name: 'Share',
+                type: 'pie',
+                radius: '50%',
+                data: [
+                    { value: 40, name: 'Product A' },
+                    { value: 25, name: 'Product B' },
+                    { value: 20, name: 'Product C' },
+                    { value: 15, name: 'Product D' }
+                ]
+            }]
+        };
+
+        pieChart.setOption(pieOption);
+    </script>
+
+</body>
+</html>
